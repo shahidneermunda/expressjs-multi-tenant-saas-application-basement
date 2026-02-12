@@ -1,0 +1,45 @@
+{
+  "name": "express-multi-tenant",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "nodemon server.js",
+    "dev:client": "vite",
+    "build": "vite build",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "migrate:master": "npx sequelize-cli db:migrate",
+    "migrate:tenants": "node scripts/migrateTenants.js",
+    "seed:master": "npx sequelize-cli db:seed:all",
+    "seed:undo:master": "npx sequelize-cli db:seed:undo:all",
+    "seed:tenants": "node scripts/seed-tenants.js",
+    "gen:tenant-model": "npx sequelize-cli model:generate",
+    "setup": "npm run migrate:master && npm run seed:master && npm run migrate:tenants && npm run seed:tenants"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@inertiajs/react": "^2.3.14",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.2.4",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "inertia-node": "^2.0.0",
+    "method-override": "^3.0.0",
+    "mysql2": "^3.17.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "sequelize": "^6.37.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.1",
+    "http-proxy-middleware": "^3.0.5",
+    "nodemon": "^3.1.11",
+    "sequelize-cli": "^6.6.5",
+    "vite": "^6.4.1"
+  }
+}

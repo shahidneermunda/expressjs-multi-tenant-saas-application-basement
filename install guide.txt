@@ -1,0 +1,21 @@
+mkdir express-multi-tenant && cd express-multi-tenant
+npm init -y
+npm install express sequelize mysql2 inertia-node @inertiajs/react react react-dom dotenv bcryptjs express-session
+npm install --save-dev sequelize-cli nodemon
+npx sequelize-cli init
+
+
+//Create Migration and Model 
+npx sequelize-cli model:generate --name User --attributes name:string,email:string,password:string,role:string
+
+//Create Migration for tenants
+npx sequelize-cli model:generate --name Customer --migrations-path migrations/tenants --attributes firstName:string,lastName:string,email:string,phoneNumber:string
+
+//Create Seed 
+npx sequelize-cli seed:generate --name demo-tenants
+
+//Create Seeder for Tenants 
+npx sequelize-cli seed:generate --name demo-customers --seeders-path seeders/tenants
+
+npm run migrate:master : migrate the master database
+npm run migrate:tenants : migrate the tenants databases
